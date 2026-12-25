@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Servicios | Gushi-Ko{% endblock %}
+{% block meta_description %}Catálogo de servicios digitales de Gushi-Ko: desarrollo de páginas web, sistemas a medida, mantenimiento web y gestión de redes sociales.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="{% url 'core:home' %}">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>Servicios</span>
+    </nav>
+    <span class="eyebrow">Catálogo de soluciones</span>
+    <h1 class="page-hero-title">Servicios diseñados para cada etapa de tu negocio</h1>
+    <p class="page-hero-lead">
+      Explora nuestras áreas de especialidad. Cada servicio cuenta con su propia página de detalle, proceso de trabajo y canal de cotización directa por WhatsApp.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="display: grid; gap: 28px;">
+    {% for service in services %}
+    <article class="featured-project" data-reveal>
+      <div class="featured-project-media" style="background-color: {% if service.category == 'sistemas' %}var(--ink){% else %}var(--bg-surface){% endif %};">
+        {% if service.cover_image %}
+          <img src="{{ service.cover_image.url }}" alt="{{ service.name }}" loading="lazy" width="560" height="360" style="border-radius: var(--radius-md); object-fit: cover;">
+        {% else %}
+          <div class="ui-mockup" style="min-height: 230px;">
+            <div class="ui-mockup-head">
+              <span class="ui-mockup-title">{{ service.name }}</span>
+              <span class="ui-mockup-pill">0{{ forloop.counter }}</span>
+            </div>
+            <div class="ui-mockup-rows">
+              {% for feat in service.features|slice:":4" %}
+              <div class="ui-mockup-row">
+                <span>{{ feat }}</span>
+                <strong style="color: var(--ink);">Incluido</strong>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="featured-project-body">
+        <span class="eyebrow" style="margin-bottom: 4px;">{{ service.get_category_display }}</span>
+        <h2 style="font-size: 1.65rem; font-weight: 700;">{{ service.name }}</h2>
+        <p style="color: var(--ink-secondary);">{{ service.description }}</p>
+
+        <div class="service-mini-list">
+          {% for feat in service.features|slice:":4" %}
+          <span class="chip">{{ feat }}</span>
+          {% endfor %}
+        </div>
+
+        <div class="hero-actions" style="margin-top: 8px;">
+          <a class="btn btn--dark" href="{{ service.get_absolute_url }}">
+            Ver detalle completo
+            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a class="btn btn--primary" href="{{ service.get_whatsapp_url }}" target="_blank" rel="noopener noreferrer">
+            Solicitar este servicio
+          </a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;" data-reveal>
+    <div style="max-width: 620px;">
+      <span class="eyebrow">Combinación de servicios</span>
+      <h2 class="section-title">¿Necesitas una propuesta integral?</h2>
+      <p class="section-lead">
+        Puedes combinar desarrollo web con mantenimiento continuo o integración de sistemas. Cuéntanos tu caso en el cotizador.
+      </p>
+    </div>
+    <a class="btn btn--primary" href="{% url 'quotes:contact' %}">Ir al formulario de cotización</a>
+  </div>
+</section>
+{% endblock %}

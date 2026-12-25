@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Nosotros | Gushi-Ko{% endblock %}
+{% block meta_description %}Conoce el enfoque de trabajo y los valores de Gushi-Ko en desarrollo web, sistemas a medida y soluciones digitales.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="{% url 'core:home' %}">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>Nosotros</span>
+    </nav>
+    <span class="eyebrow">Gushi-Ko</span>
+    <h1 class="page-hero-title">Construimos herramientas digitales claras, útiles y pensadas para crecer</h1>
+    <p class="page-hero-lead">
+      Gushi-Ko es una empresa de soluciones digitales enfocada en ayudar a negocios y profesionales a fortalecer su presencia en internet y ordenar sus procesos mediante tecnología bien diseñada.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container intro-split" data-reveal>
+    <div>
+      <span class="eyebrow">Nuestra visión</span>
+      <h2 class="intro-statement">
+        Nacemos con la convicción de que el software y el diseño web deben resolver problemas reales sin complicaciones innecesarias.
+      </h2>
+    </div>
+    <div class="intro-body">
+      <p>
+        Cada empresa tiene un ritmo, un público y procesos distintos. Por eso abordamos cada proyecto desde la escucha activa y el análisis técnico, buscando soluciones que se adapten al cliente y no al revés.
+      </p>
+      <p>
+        Ya sea un sitio web corporativo, un sistema de gestión a medida, un plan de mantenimiento o la organización gráfica de redes sociales, trabajamos con foco en la calidad, el orden y la continuidad.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <span class="eyebrow">Principios</span>
+      <h2 class="section-title">Nuestros valores de trabajo</h2>
+      <p class="section-lead">
+        Estos seis principios guían la relación con cada cliente y la forma en que desarrollamos cada entrega.
+      </p>
+    </div>
+
+    <div class="benefits-grid" data-reveal>
+      <div class="benefit-cell">
+        <span class="chip chip--lime">01</span>
+        <h3>Calidad</h3>
+        <p>Cuidamos tanto la interfaz visible como la estructura técnica detrás de cada página o sistema.</p>
+      </div>
+      <div class="benefit-cell">
+        <span class="chip chip--lime">02</span>
+        <h3>Comunicación clara</h3>
+        <p>Explicamos decisiones técnicas en un lenguaje directo, sin tecnicismos innecesarios ni ambigüedades.</p>
+      </div>
+      <div class="benefit-cell">
+        <span class="chip chip--lime">03</span>
+        <h3>Soluciones personalizadas</h3>
+        <p>Diseñamos flujos, pantallas y funcionalidades ajustadas a los objetivos particulares de tu negocio.</p>
+      </div>
+      <div class="benefit-cell">
+        <span class="chip chip--lime">04</span>
+        <h3>Mejora continua</h3>
+        <p>Revisamos, optimizamos y actualizamos nuestras prácticas para entregar herramientas más rápidas y seguras.</p>
+      </div>
+      <div class="benefit-cell">
+        <span class="chip chip--lime">05</span>
+        <h3>Transparencia</h3>
+        <p>Definimos alcances, plazos y condiciones reales desde el comienzo, evitando promesas que no se puedan respaldar.</p>
+      </div>
+      <div class="benefit-cell">
+        <span class="chip chip--lime">06</span>
+        <h3>Compromiso con cada proyecto</h3>
+        <p>Acompañamos cada etapa desde el levantamiento inicial hasta la puesta en marcha y el soporte posterior.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;" data-reveal>
+    <div style="max-width: 600px;">
+      <span class="eyebrow">Conversemos</span>
+      <h2 class="section-title">¿Evaluamos juntos tu próximo proyecto?</h2>
+      <p class="section-lead">Cuéntanos qué necesitas y te orientaremos sobre la mejor alternativa técnica y visual.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+      <a class="btn btn--primary" href="{% url 'quotes:contact' %}">Solicitar cotización</a>
+      <a class="btn btn--ghost-light" href="{{ WHATSAPP_GENERAL_URL }}" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

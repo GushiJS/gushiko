@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Política de Privacidad | Gushi-Ko{% endblock %}
+{% block meta_description %}Información sobre el tratamiento, almacenamiento y resguardo de los datos enviados en el formulario de cotizaciones de Gushi-Ko.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="{% url 'core:home' %}">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>Política de Privacidad</span>
+    </nav>
+    <span class="eyebrow">Marco legal y resguardo</span>
+    <h1 class="page-hero-title">Política de Privacidad</h1>
+    <p class="page-hero-lead">
+      En Gushi-Ko respetamos la privacidad de quienes nos contactan y resguardamos la información entregada a través de nuestros formularios.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width: 820px; display: grid; gap: 28px;">
+    <div>
+      <h2 style="font-size: 1.4rem; margin-bottom: 10px;">1. Datos que recopilamos</h2>
+      <p style="color: var(--ink-secondary);">
+        Cuando completas el formulario de cotización en <strong>/contacto/</strong>, solicitamos tu nombre, información opcional de contacto (empresa, correo electrónico, teléfono) y los detalles del proyecto que deseas cotizar.
+      </p>
+    </div>
+
+    <div>
+      <h2 style="font-size: 1.4rem; margin-bottom: 10px;">2. Finalidad del tratamiento</h2>
+      <p style="color: var(--ink-secondary);">
+        Los datos se utilizan exclusivamente para evaluar tu requerimiento, preparar una propuesta técnica o comercial y responder tu consulta. No vendemos, cedemos ni compartimos tu información con terceros con fines publicitarios.
+      </p>
+    </div>
+
+    <div>
+      <h2 style="font-size: 1.4rem; margin-bottom: 10px;">3. Consentimiento e integración con WhatsApp</h2>
+      <p style="color: var(--ink-secondary);">
+        El almacenamiento de tu solicitud en nuestra base de datos requiere tu consentimiento explícito mediante la casilla correspondiente del formulario. Adicionalmente, generamos un resumen para que puedas abrir WhatsApp y enviarnos el mensaje directamente si así lo decides.
+      </p>
+    </div>
+
+    <div>
+      <h2 style="font-size: 1.4rem; margin-bottom: 10px;">4. Seguridad y derechos</h2>
+      <p style="color: var(--ink-secondary);">
+        Las solicitudes registradas se resguardan bajo acceso administrativo autenticado y protegido. Puedes solicitar la actualización o eliminación de tus datos de contacto escribiéndonos a nuestro canal oficial de WhatsApp ({{ WHATSAPP_DISPLAY }}).
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+
+{% block title %}Contacto y Cotizaciones | Gushi-Ko{% endblock %}
+{% block meta_description %}Solicita una cotización para tu página web, sistema a medida, mantenimiento web o gestión de redes sociales con Gushi-Ko.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="{% url 'core:home' %}">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>Contacto y Cotizaciones</span>
+    </nav>
+    <span class="eyebrow">Cotiza tu proyecto</span>
+    <h1 class="page-hero-title">Cuéntanos qué necesitas construir o mejorar</h1>
+    <p class="page-hero-lead">
+      Completa el formulario para registrar tu solicitud, revisar un resumen claro y abrir WhatsApp con el mensaje preparado para enviárnoslo cuando estés listo.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-layout">
+    <div>
+      {% if quote_summary %}
+      <div class="quote-summary-card" role="status" aria-live="polite" style="margin-bottom: 28px;">
+        <span class="eyebrow">Resumen preparado</span>
+        <h2 style="font-size: 1.55rem; font-weight: 700;">Tu solicitud quedó registrada para revisión</h2>
+        <p style="margin-top: 8px; color: var(--ink-secondary); font-size: 14.5px;">
+          Guardamos los datos de tu requerimiento. Para iniciar la conversación de inmediato, haz clic en el botón de abajo: se abrirá WhatsApp con el mensaje listo para que lo revises y presiones enviar.
+        </p>
+
+        <dl class="quote-summary-list">
+          <div class="quote-summary-item">
+            <dt>Nombre</dt>
+            <dd>{{ quote_summary.name }}</dd>
+          </div>
+          {% if quote_summary.company %}
+          <div class="quote-summary-item">
+            <dt>Empresa</dt>
+            <dd>{{ quote_summary.company }}</dd>
+          </div>
+          {% endif %}
+          <div class="quote-summary-item">
+            <dt>Servicio de interés</dt>
+            <dd>{{ quote_summary.get_service_interest_display }}</dd>
+          </div>
+          <div class="quote-summary-item">
+            <dt>Tipo de proyecto</dt>
+            <dd>{{ quote_summary.project_type }}</dd>
+          </div>
+          {% if quote_summary.estimated_budget %}
+          <div class="quote-summary-item">
+            <dt>Presupuesto estimado</dt>
+            <dd>{{ quote_summary.estimated_budget }}</dd>
+          </div>
+          {% endif %}
+          {% if quote_summary.estimated_timeline %}
+          <div class="quote-summary-item">
+            <dt>Plazo estimado</dt>
+            <dd>{{ quote_summary.estimated_timeline }}</dd>
+          </div>
+          {% endif %}
+        </dl>
+
+        <div class="whatsapp-preview-box" aria-label="Vista previa del mensaje para WhatsApp">{{ quote_summary.whatsapp_message }}</div>
+
+        <div class="hero-actions" style="margin-top: 20px;">
+          <a class="btn btn--primary" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">
+            Abrir WhatsApp y enviar mensaje
+            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+        <p style="margin-top: 10px; font-size: 12.5px; color: var(--ink-secondary);">
+          Nota: Abrir WhatsApp no envía el mensaje automáticamente; podrás revisarlo y confirmar el envío desde tu dispositivo.
+        </p>
+      </div>
+      {% endif %}
+
+      <div class="form-card">
+        <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 6px;">Formulario de cotización</h2>
+        <p style="color: var(--ink-secondary); font-size: 14.5px; margin-bottom: 24px;">
+          Al completar este formulario preparamos tu solicitud y el enlace directo a WhatsApp.
+        </p>
+
+        {% if rate_limit_error %}
+        <div class="alert alert--error" role="alert">
+          {{ rate_limit_error }}
+        </div>
+        {% endif %}
+
+        {% if form.non_field_errors %}
+        <div class="alert alert--error" role="alert">
+          {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'quotes:contact' %}" class="form-grid" data-quote-form novalidate>
+          {% csrf_token %}
+
+          <div class="honeypot-field" aria-hidden="true">
+            <label for="{{ form.website.id_for_label }}">Sitio web</label>
+            {{ form.website }}
+          </div>
+
+          <div class="form-grid form-grid--2">
+            <div class="field">
+              <label for="{{ form.name.id_for_label }}">Nombre *</label>
+              {{ form.name }}
+              {% if form.name.errors %}<span class="field-error">{{ form.name.errors.0 }}</span>{% endif %}
+            </div>
+
+            <div class="field">
+              <label for="{{ form.company.id_for_label }}">Empresa <span class="field-optional">(opcional)</span></label>
+              {{ form.company }}
+              {% if form.company.errors %}<span class="field-error">{{ form.company.errors.0 }}</span>{% endif %}
+            </div>
+          </div>
+
+          <div class="form-grid form-grid--2">
+            <div class="field">
+              <label for="{{ form.email.id_for_label }}">Correo electrónico <span class="field-optional">(opcional si usas WhatsApp)</span></label>
+              {{ form.email }}
+              {% if form.email.errors %}<span class="field-error">{{ form.email.errors.0 }}</span>{% endif %}
+            </div>
+
+            <div class="field">
+              <label for="{{ form.phone.id_for_label }}">Número de contacto <span class="field-optional">(opcional)</span></label>
+              {{ form.phone }}
+              {% if form.phone.errors %}<span class="field-error">{{ form.phone.errors.0 }}</span>{% endif %}
+            </div>
+          </div>
+
+          <div class="form-grid form-grid--2">
+            <div class="field">
+              <label for="{{ form.service_interest.id_for_label }}">Servicio de interés *</label>
+              {{ form.service_interest }}
+              {% if form.service_interest.errors %}<span class="field-error">{{ form.service_interest.errors.0 }}</span>{% endif %}
+            </div>
+
+            <div class="field">
+              <label for="{{ form.project_type.id_for_label }}">Tipo de proyecto *</label>
+              {{ form.project_type }}
+              {% if form.project_type.errors %}<span class="field-error">{{ form.project_type.errors.0 }}</span>{% endif %}
+            </div>
+          </div>
+
+          <div class="form-grid form-grid--2">
+            <div class="field">
+              <label for="{{ form.estimated_budget.id_for_label }}">Presupuesto estimado <span class="field-optional">(opcional)</span></label>
+              {{ form.estimated_budget }}
+            </div>
+
+            <div class="field">
+              <label for="{{ form.estimated_timeline.id_for_label }}">Plazo estimado <span class="field-optional">(opcional)</span></label>
+              {{ form.estimated_timeline }}
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="{{ form.description.id_for_label }}">Descripción de la necesidad *</label>
+            {{ form.description }}
+            {% if form.description.errors %}<span class="field-error">{{ form.description.errors.0 }}</span>{% endif %}
+          </div>
+
+          <div>
+            <label class="checkbox-field" for="{{ form.data_consent.id_for_label }}">
+              {{ form.data_consent }}
+              <span style="font-size: 13.5px; color: var(--ink-soft);">
+                Autorizo a Gushi-Ko a almacenar esta solicitud para evaluar mi requerimiento conforme a la <a href="{% url 'core:privacy' %}" style="text-decoration: underline; font-weight: 600;">Política de Privacidad</a>. *
+              </span>
+            </label>
+            {% if form.data_consent.errors %}<span class="field-error" style="display: block; margin-top: 6px;">{{ form.data_consent.errors.0 }}</span>{% endif %}
+          </div>
+
+          <div>
+            <button class="btn btn--primary" type="submit" style="width: 100%;">
+              Preparar solicitud y generar mensaje
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <aside style="display: grid; gap: 20px;">
+      <div class="service-panel service-panel--dark">
+        <div>
+          <span class="eyebrow">Canal directo</span>
+          <h2 style="font-size: 1.4rem; margin-bottom: 10px;">Conversa directamente por WhatsApp</h2>
+          <p class="service-panel-desc">
+            Si prefieres iniciar la conversación de inmediato sin llenar el formulario, escríbenos directo a nuestro número oficial.
+          </p>
+        </div>
+        <div>
+          <p style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--lime); margin-bottom: 14px;">
+            {{ WHATSAPP_DISPLAY }}
+          </p>
+          <a class="btn btn--primary" href="{{ WHATSAPP_GENERAL_URL }}" target="_blank" rel="noopener noreferrer" style="width: 100%;">
+            Abrir WhatsApp ahora
+          </a>
+        </div>
+      </div>
+
+      <div class="service-panel">
+        <div>
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">Accesos rápidos por servicio</h3>
+          <ul class="footer-links" style="gap: 12px;">
+            <li>
+              <a href="{{ WHATSAPP_URLS.desarrollo_web }}" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 500; text-decoration: underline;">
+                Cotizar desarrollo web &rarr;
+              </a>
+            </li>
+            <li>
+              <a href="{{ WHATSAPP_URLS.sistemas_a_medida }}" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 500; text-decoration: underline;">
+                Cotizar sistema a medida &rarr;
+              </a>
+            </li>
+            <li>
+              <a href="{{ WHATSAPP_URLS.mantencion_web }}" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 500; text-decoration: underline;">
+                Consultar mantenimiento web &rarr;
+              </a>
+            </li>
+            <li>
+              <a href="{{ WHATSAPP_URLS.redes_sociales }}" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 500; text-decoration: underline;">
+                Cotizar redes sociales &rarr;
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+
+{% block floating_whatsapp %}{% endblock %}

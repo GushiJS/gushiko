@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Página no encontrada (404) | Gushi-Ko{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 720px; text-align: left;">
+    <span class="eyebrow">Error 404</span>
+    <h1 class="page-hero-title">La página que buscas no está disponible</h1>
+    <p class="page-hero-lead">
+      Es posible que el enlace haya cambiado o que la dirección contenga un error tipográfico. Puedes volver al inicio o explorar nuestros servicios.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn--primary" href="{% url 'core:home' %}">Volver al inicio</a>
+      <a class="btn btn--outline" href="{% url 'services:list' %}">Ver servicios</a>
+      <a class="btn btn--outline" href="{% url 'quotes:contact' %}">Ir a contacto</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
