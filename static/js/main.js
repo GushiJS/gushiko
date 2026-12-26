@@ -4,6 +4,45 @@
 (function () {
   'use strict';
 
+  // 0. Pantalla de bienvenida única por sesión
+  const introEl = document.getElementById('gushiko-intro');
+  if (introEl && document.documentElement.classList.contains('has-intro')) {
+    const finishIntro = () => {
+      introEl.classList.add('is-leaving');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('has-intro');
+        introEl.setAttribute('hidden', 'hidden');
+      }, 340);
+    };
+    window.setTimeout(finishIntro, 1080);
+    // Respaldo de seguridad para nunca bloquear la página
+    window.setTimeout(() => {
+      document.documentElement.classList.remove('has-intro');
+      introEl.setAttribute('hidden', 'hidden');
+    }, 2200);
+  }
+
+  // 0.1 Encabezado al desplazarse e indicador de progreso de scroll
+  const headerEl = document.querySelector('[data-site-header]');
+  const progressEl = document.querySelector('[data-scroll-progress]');
+
+  const onScroll = () => {
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    if (headerEl) {
+      headerEl.classList.toggle('is-scrolled', scrollY > 12);
+    }
+    if (progressEl) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+      progressEl.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
+  };
+
+  if (headerEl || progressEl) {
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   // 1. Menú móvil accesible
   const mobileToggle = document.querySelector('[data-mobile-toggle]');
   const mobileMenu = document.querySelector('[data-mobile-menu]');

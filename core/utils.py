@@ -6,7 +6,7 @@ from urllib.parse import quote
 from django.conf import settings
 
 WHATSAPP_MESSAGES = {
-    'general': 'Hola, quiero conocer más sobre los servicios de Gushi-Ko',
+    'general': 'Hola, quiero conocer los servicios de Gushi-Ko y conversar sobre un proyecto',
     'desarrollo-web': (
         'Hola, estoy interesado/a en contratar el servicio de desarrollo web de Gushi-Ko. '
         'Me gustaría recibir información y una cotización'

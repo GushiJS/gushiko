@@ -26,12 +26,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <script>
+    (function () {
+      try {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced && !sessionStorage.getItem('gushiko_intro_seen')) {
+          document.documentElement.classList.add('has-intro');
+          sessionStorage.setItem('gushiko_intro_seen', '1');
+        }
+      } catch (e) {}
+    })();
+  </script>
   {% block extra_head %}{% endblock %}
 </head>
 <body>
+  <div id="gushiko-intro" class="intro-overlay" aria-hidden="true">
+    <div class="intro-stage">
+      <div class="intro-logo-wrap">
+        <img class="intro-logo" src="{% static 'img/gushi-ko-logo.png' %}" alt="" width="140" height="88">
+        <span class="intro-sweep" aria-hidden="true"></span>
+      </div>
+      <div class="intro-trace" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Ir al contenido principal</a>
 
-  <header class="site-header">
+  <header class="site-header" data-site-header>
     <div class="container header-inner">
       <a class="brand-link" href="{% url 'core:home' %}" aria-label="Gushi-Ko Inicio">
         <img class="brand-logo" src="{% static 'img/gushi-ko-logo.png' %}" alt="Logotipo Gushi-Ko" width="54" height="34">
@@ -73,7 +95,7 @@
 
       <div class="header-actions">
         <a class="btn btn--primary btn--sm header-cta" href="{% url 'quotes:contact' %}">
-          Solicitar cotización
+          Hablemos de tu proyecto
           <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M5 12h14M13 5l7 7-7 7"/>
           </svg>

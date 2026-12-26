@@ -2,96 +2,107 @@
 {% load static %}
 
 {% block title %}Gushi-Ko | Desarrollo Web, Sistemas a Medida y Soluciones Digitales{% endblock %}
-{% block meta_description %}Creamos soluciones digitales que impulsan tu negocio: páginas web corporativas, sistemas a medida en Python y Django, mantenimiento web y gestión de redes sociales.{% endblock %}
+{% block meta_description %}Diseñamos experiencias digitales que impulsan negocios: desarrollo web, sistemas a medida, mantenimiento web y gestión de redes sociales.{% endblock %}
 
 {% block content %}
-<!-- 1. Hero asimétrico -->
+<!-- 1. Hero editorial asimétrico con mockup en computador -->
 <section class="hero">
   <div class="container hero-grid">
     <div data-reveal>
-      <span class="eyebrow">Soluciones digitales para empresas</span>
+      <span class="eyebrow">Estudio de soluciones digitales</span>
       <h1 class="hero-title">
-        Creamos soluciones digitales que <span class="accent-underline">impulsan tu negocio</span>
+        Diseñamos experiencias digitales que <span class="accent-underline">impulsan negocios</span>
       </h1>
       <p class="hero-subtitle">
-        Diseñamos páginas web, desarrollamos sistemas a medida y ayudamos a las empresas a fortalecer su presencia digital con soluciones pensadas para crecer.
+        Desarrollo web, sistemas a medida y soluciones digitales creadas para convertir ideas en proyectos reales.
       </p>
       <div class="hero-actions">
-        <a class="btn btn--primary" href="{% url 'services:list' %}">
-          Explorar servicios
+        <a class="btn btn--primary" href="{% url 'portfolio:list' %}">
+          Explorar proyectos
           <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M5 12h14M13 5l7 7-7 7"/>
           </svg>
         </a>
-        <a class="btn btn--dark" href="{{ WHATSAPP_GENERAL_URL }}" target="_blank" rel="noopener noreferrer">
-          Solicitar cotización
+        <a class="btn btn--dark" href="{% url 'quotes:contact' %}">
+          Cuéntanos tu idea
         </a>
       </div>
 
       <div class="hero-pillars">
         <div>
-          <div class="hero-pillar-label">Desarrollo Web</div>
+          <div class="hero-pillar-label">01 &middot; Desarrollo Web</div>
           <div class="hero-pillar-desc">Sitios corporativos y catálogos rápidos</div>
         </div>
         <div>
-          <div class="hero-pillar-label">Sistemas a Medida</div>
+          <div class="hero-pillar-label">02 &middot; Sistemas a Medida</div>
           <div class="hero-pillar-desc">Plataformas en Python y Django</div>
         </div>
         <div>
-          <div class="hero-pillar-label">Soporte &amp; Redes</div>
+          <div class="hero-pillar-label">03 &middot; Soporte &amp; Redes</div>
           <div class="hero-pillar-desc">Continuidad técnica y contenido</div>
         </div>
       </div>
     </div>
 
     <div class="hero-visual" data-reveal>
-      <div class="workbench-card" aria-label="Vista previa de arquitectura digital Gushi-Ko">
-        <div class="workbench-bar">
-          <div class="workbench-dots" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <span class="workbench-url">gushi-ko.cl / plataforma</span>
+      <div class="device-stage" aria-label="Mockup de producto digital Gushi-Ko dentro de un computador">
+        <div class="hero-float-badge hero-float-badge--top" aria-hidden="true">
+          <span class="workbench-status-dot"></span>
+          <span><strong>Django + PostgreSQL</strong></span>
         </div>
-        <div class="workbench-body">
-          <div class="workbench-top">
-            <div class="workbench-brand">
-              <img src="{% static 'img/gushi-ko-logo.png' %}" alt="Gushi-Ko" width="42" height="26">
-              <div>
-                <div style="font-family: var(--font-display); font-weight: 700; font-size: 14px;">Arquitectura Gushi-Ko</div>
-                <div style="font-size: 12px; color: #9CA3AF;">Web &middot; Sistemas &middot; Presencia Digital</div>
-              </div>
-            </div>
-            <span class="workbench-status">
-              <span class="workbench-status-dot" aria-hidden="true"></span>
-              En línea
-            </span>
-          </div>
 
-          <div class="workbench-modules">
-            <div class="workbench-module">
-              <span class="workbench-module-tag">Módulo 01</span>
-              <div class="workbench-module-title">Sitio Corporativo</div>
-              <div class="workbench-bars" aria-hidden="true">
-                <span class="is-accent"></span>
-                <span style="width: 90%;"></span>
-                <span style="width: 60%;"></span>
-              </div>
-            </div>
-            <div class="workbench-module">
-              <span class="workbench-module-tag">Módulo 02</span>
-              <div class="workbench-module-title">Sistema de Gestión</div>
-              <div class="workbench-bars" aria-hidden="true">
-                <span class="is-accent" style="width: 85%;"></span>
-                <span style="width: 75%;"></span>
-                <span style="width: 50%;"></span>
+        <div class="device-laptop">
+          <div class="laptop-lid">
+            <div class="laptop-camera" aria-hidden="true"></div>
+            <div class="laptop-screen">
+              <div style="height: 100%; display: flex; flex-direction: column; background: #FFFFFF;">
+                <div class="workbench-bar">
+                  <div class="workbench-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="workbench-url">gushi-ko.cl</span>
+                </div>
+                <div style="padding: 16px; display: grid; gap: 12px; flex: 1;">
+                  <div class="workbench-top" style="padding: 12px 14px;">
+                    <div class="workbench-brand">
+                      <img src="{% static 'img/gushi-ko-logo.png' %}" alt="Gushi-Ko" width="38" height="24">
+                      <div>
+                        <div style="font-family: var(--font-display); font-weight: 700; font-size: 13px;">Plataforma Digital</div>
+                        <div style="font-size: 11px; color: #9CA3AF;">Arquitectura &middot; Interfaz &middot; Datos</div>
+                      </div>
+                    </div>
+                    <span class="workbench-status">Activo</span>
+                  </div>
+                  <div class="workbench-modules">
+                    <div class="workbench-module" style="padding: 11px;">
+                      <span class="workbench-module-tag">Interfaz</span>
+                      <div class="workbench-module-title" style="font-size: 13.5px;">Diseño Editorial</div>
+                      <div class="workbench-bars" aria-hidden="true">
+                        <span class="is-accent"></span>
+                        <span style="width: 85%;"></span>
+                      </div>
+                    </div>
+                    <div class="workbench-module" style="padding: 11px;">
+                      <span class="workbench-module-tag">Backend</span>
+                      <div class="workbench-module-title" style="font-size: 13.5px;">Gestión Segura</div>
+                      <div class="workbench-bars" aria-hidden="true">
+                        <span class="is-accent" style="width: 82%;"></span>
+                        <span style="width: 70%;"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+          <div class="laptop-base">
+            <div class="laptop-notch" aria-hidden="true"></div>
+          </div>
+        </div>
 
-          <div class="workbench-footer-strip">
-            <span><strong>Integración directa:</strong> Formularios, bases de datos y WhatsApp</span>
-            <a href="{% url 'quotes:contact' %}" style="font-weight: 600; color: var(--ink); text-decoration: underline;">Cotizar</a>
-          </div>
+        <div class="hero-float-badge hero-float-badge--bottom" aria-hidden="true">
+          <span class="hero-code-chip">&lt;UI /&gt;</span>
+          <span>Diseño responsive &amp; SEO técnico</span>
         </div>
       </div>
     </div>
@@ -112,7 +123,7 @@
         En Gushi-Ko combinamos desarrollo de software, diseño de interfaces y soporte digital para que empresas y profesionales cuenten con herramientas sólidas en internet.
       </p>
       <p>
-        Trabajamos sin plantillas recargadas ni promesas vacías: cada sitio web, sistema interno o calendario de contenidos se planifica según los objetivos concretos de quien lo va a utilizar.
+        Trabajamos sin plantillas genéricas ni promesas vacías: cada sitio web, sistema interno o calendario de contenidos se planifica según los objetivos concretos de quien lo va a utilizar.
       </p>
       <div>
         <a class="text-link" href="{% url 'core:about' %}">
@@ -126,15 +137,15 @@
   </div>
 </section>
 
-<!-- 3. Servicios principales con composición variada (Bento) -->
+<!-- 3. Servicios con composición visual propia por cada especialidad -->
 <section class="section section--surface">
   <div class="container">
     <div class="section-header section-header--split" data-reveal>
       <div>
         <span class="eyebrow">Servicios</span>
-        <h2 class="section-title">Cuatro líneas de trabajo conectadas</h2>
+        <h2 class="section-title">Especialidades digitales integradas</h2>
         <p class="section-lead">
-          Desde la construcción de tu presencia web hasta el desarrollo de sistemas internos y su continuidad operativa.
+          Cada servicio cuenta con su propia metodología, presentación técnica y canal directo de cotización.
         </p>
       </div>
       <a class="btn btn--outline" href="{% url 'services:list' %}">Ver catálogo completo</a>
@@ -142,20 +153,10 @@
 
     <div class="services-bento">
       {% for service in services %}
-      <article class="service-panel {% if service.slug == 'desarrollo-web' %}bento-web{% elif service.slug == 'sistemas-a-medida' %}bento-systems service-panel--dark{% elif service.slug == 'mantencion-web' %}bento-maintenance service-panel--surface{% else %}bento-social{% endif %}" data-reveal>
+      <article class="service-panel {% if service.slug == 'desarrollo-web' %}bento-web{% elif service.slug == 'sistemas-a-medida' %}bento-systems service-panel--dark{% elif service.slug == 'mantencion-web' %}bento-maintenance{% else %}bento-social{% endif %}" data-reveal>
         <div>
           <div class="service-panel-top">
-            <span class="service-icon-box" aria-hidden="true">
-              {% if service.category == 'web' %}
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg>
-              {% elif service.category == 'sistemas' %}
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="18" height="8" rx="1.5"/></svg>
-              {% elif service.category == 'mantencion' %}
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/><path d="M9.5 12.5l2 2 3.5-4"/></svg>
-              {% else %}
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-              {% endif %}
-            </span>
+            <span class="chip {% if service.slug == 'sistemas-a-medida' %}{% else %}chip--lime{% endif %}">{{ service.get_category_display }}</span>
             <span class="service-num">0{{ forloop.counter }}</span>
           </div>
 
@@ -163,24 +164,68 @@
           <p class="service-panel-desc">{{ service.short_description }}</p>
         </div>
 
-        <div>
-          <div class="service-mini-list" style="margin-bottom: 18px;">
-            {% for feat in service.features|slice:":3" %}
-            <span class="chip">{{ feat }}</span>
-            {% endfor %}
-          </div>
+        <!-- Composición visual diferenciada según servicio -->
+        <div class="service-visual-box">
+          {% if service.slug == 'desarrollo-web' %}
+            <div style="display: grid; gap: 10px;">
+              <div class="ui-mockup-head" style="padding-bottom: 6px;">
+                <span class="ui-mockup-title">Arquitectura Web Responsive</span>
+                <span class="ui-mockup-pill">HTML / CSS / Django</span>
+              </div>
+              <div class="code-snippet-mini" aria-hidden="true">
+                &lt;section class="layout-grid"&gt; &middot; SEO técnico &amp; WhatsApp &lt;/section&gt;
+              </div>
+            </div>
+          {% elif service.slug == 'sistemas-a-medida' %}
+            <div style="display: grid; gap: 8px;">
+              <div style="display: flex; justify-content: space-between; font-size: 12px; color: #D1D5DB; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.12);">
+                <span>Panel Administrativo</span>
+                <span style="color: var(--lime); font-weight: 600;">PostgreSQL</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 12px; color: #9CA3AF;">
+                <span>Gestión de registros y roles</span>
+                <span>A medida</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 12px; color: #9CA3AF;">
+                <span>Automatización operativa</span>
+                <span>En línea</span>
+              </div>
+            </div>
+          {% elif service.slug == 'mantencion-web' %}
+            <div class="health-grid-mini">
+              <div class="health-item"><span>Estado SSL</span><span class="health-dot" aria-hidden="true"></span></div>
+              <div class="health-item"><span>Rendimiento</span><span class="health-dot" aria-hidden="true"></span></div>
+              <div class="health-item"><span>Seguridad</span><span class="health-dot" aria-hidden="true"></span></div>
+              <div class="health-item"><span>Respaldos</span><span class="health-dot" aria-hidden="true"></span></div>
+            </div>
+          {% else %}
+            <div class="calendar-grid" style="margin-top: 0;">
+              <div class="calendar-slot" style="background: var(--bg-white); padding: 9px;">
+                <div class="calendar-slot-day">Lun</div>
+                <div class="calendar-slot-type" style="font-size: 12px;">Carrusel</div>
+              </div>
+              <div class="calendar-slot" style="background: var(--bg-white); padding: 9px;">
+                <div class="calendar-slot-day">Mié</div>
+                <div class="calendar-slot-type" style="font-size: 12px;">Reel</div>
+              </div>
+              <div class="calendar-slot" style="background: var(--bg-white); padding: 9px;">
+                <div class="calendar-slot-day">Vie</div>
+                <div class="calendar-slot-type" style="font-size: 12px;">Historias</div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
 
-          <div class="service-panel-actions">
-            <a class="text-link" href="{{ service.get_absolute_url }}">
-              Ver detalle del servicio
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M5 12h14M13 5l7 7-7 7"/>
-              </svg>
-            </a>
-            <a class="btn btn--primary btn--sm" href="{{ service.get_whatsapp_url }}" target="_blank" rel="noopener noreferrer">
-              Cotizar por WhatsApp
-            </a>
-          </div>
+        <div class="service-panel-actions">
+          <a class="text-link" href="{{ service.get_absolute_url }}">
+            Conocer servicio
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a class="btn btn--primary btn--sm" href="{{ service.get_whatsapp_url }}" target="_blank" rel="noopener noreferrer">
+            Solicitar cotización
+          </a>
         </div>
       </article>
       {% endfor %}
@@ -188,88 +233,122 @@
   </div>
 </section>
 
-<!-- 4. Proceso de trabajo -->
+<!-- 4. Proceso de trabajo en 5 etapas conectadas -->
 <section class="section">
   <div class="container">
     <div class="section-header" data-reveal>
-      <span class="eyebrow">Metodología</span>
-      <h2 class="section-title">Un proceso ordenado de principio a fin</h2>
+      <span class="eyebrow">Proceso de trabajo</span>
+      <h2 class="section-title">Cinco etapas claras de ejecución</h2>
       <p class="section-lead">
-        Cada etapa tiene entregables claros para que sepas qué estamos construyendo y cómo avanza tu proyecto.
+        Desde el primer levantamiento hasta la publicación y el soporte continuo, cada paso tiene objetivos definidos.
       </p>
     </div>
 
-    <div class="process-grid">
-      <div class="process-step" data-reveal>
-        <span class="process-step-num">01</span>
-        <h3>Diagnóstico y alcance</h3>
-        <p>Conversamos sobre tus objetivos, procesos y prioridades para definir exactamente qué necesita tu empresa.</p>
+    <div class="process-timeline">
+      <div class="process-node" data-reveal>
+        <div class="process-node-head">
+          <span class="process-node-num">01</span>
+          <span class="process-node-dot" aria-hidden="true"></span>
+        </div>
+        <h3>Descubrimiento y planificación</h3>
+        <p>Levantamos requisitos, prioridades y alcance para definir la hoja de ruta del proyecto.</p>
       </div>
-      <div class="process-step" data-reveal>
-        <span class="process-step-num">02</span>
-        <h3>Diseño y arquitectura</h3>
-        <p>Estructuramos la interfaz, la navegación y el modelo técnico antes de escribir la primera línea de código.</p>
+      <div class="process-node" data-reveal>
+        <div class="process-node-head">
+          <span class="process-node-num">02</span>
+          <span class="process-node-dot" aria-hidden="true"></span>
+        </div>
+        <h3>Diseño y propuesta visual</h3>
+        <p>Estructuramos la interfaz, jerarquía editorial y experiencia de usuario en escritorio y móvil.</p>
       </div>
-      <div class="process-step" data-reveal>
-        <span class="process-step-num">03</span>
-        <h3>Desarrollo y pruebas</h3>
-        <p>Construimos la solución con validaciones, diseño adaptable a móviles y pruebas funcionales reales.</p>
+      <div class="process-node" data-reveal>
+        <div class="process-node-head">
+          <span class="process-node-num">03</span>
+          <span class="process-node-dot" aria-hidden="true"></span>
+        </div>
+        <h3>Desarrollo e implementación</h3>
+        <p>Construimos el sitio o sistema en Python/Django con base de datos segura e integraciones.</p>
       </div>
-      <div class="process-step" data-reveal>
-        <span class="process-step-num">04</span>
-        <h3>Lanzamiento y soporte</h3>
-        <p>Publicamos el proyecto en producción y te acompañamos con mantenimiento o evolución según lo acordado.</p>
+      <div class="process-node" data-reveal>
+        <div class="process-node-head">
+          <span class="process-node-num">04</span>
+          <span class="process-node-dot" aria-hidden="true"></span>
+        </div>
+        <h3>Pruebas y ajustes</h3>
+        <p>Verificamos formularios, enlaces, velocidad, accesibilidad y visualización en distintos dispositivos.</p>
+      </div>
+      <div class="process-node" data-reveal>
+        <div class="process-node-head">
+          <span class="process-node-num">05</span>
+          <span class="process-node-dot" aria-hidden="true"></span>
+        </div>
+        <h3>Publicación y soporte</h3>
+        <p>Desplegamos en producción y acompañamos el mantenimiento según el servicio contratado.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 5. Proyectos destacados -->
+<!-- 5. Portafolio destacado dentro de computador realista -->
 {% if featured_project %}
 <section class="section section--surface">
   <div class="container">
     <div class="section-header section-header--split" data-reveal>
       <div>
-        <span class="eyebrow">Portafolio</span>
-        <h2 class="section-title">Proyectos y soluciones</h2>
+        <span class="eyebrow">Portafolio destacado</span>
+        <h2 class="section-title">Proyectos presentados en detalle</h2>
         <p class="section-lead">
-          Conoce nuestro trabajo destacado y muestras conceptuales de arquitectura web y diseño digital.
+          Conoce nuestro trabajo destacado junto a Protea Consultoría y las muestras conceptuales del estudio.
         </p>
       </div>
-      <a class="btn btn--outline" href="{% url 'portfolio:list' %}">Explorar portafolio</a>
+      <a class="btn btn--outline" href="{% url 'portfolio:list' %}">Ver todo el portafolio</a>
     </div>
 
-    <article class="featured-project" data-reveal>
-      <div class="featured-project-media">
-        {% if featured_project.cover_image %}
-          <img src="{{ featured_project.cover_image.url }}" alt="{{ featured_project.name }}" loading="lazy" width="600" height="380" style="border-radius: var(--radius-md); object-fit: cover;">
-        {% else %}
-          <div class="ui-mockup" style="min-height: 250px;">
-            <div class="ui-mockup-head">
-              <span class="ui-mockup-title">{{ featured_project.name }}</span>
-              <span class="ui-mockup-pill">{{ featured_project.get_category_display }}</span>
+    <article class="showcase-row" data-reveal>
+      <div class="showcase-media" style="background-color: {{ featured_project.accent_bg|default:'#F5F6F4' }};">
+        <div class="device-stage" style="width: 100%; max-width: 520px;">
+          <div class="device-laptop">
+            <div class="laptop-lid">
+              <div class="laptop-camera" aria-hidden="true"></div>
+              <div class="laptop-screen {% if featured_project.is_long_screenshot %}is-long-capture{% endif %}">
+                {% if featured_project.get_cover_src %}
+                  <img src="{{ featured_project.get_cover_src }}" alt="Captura de {{ featured_project.name }}" loading="lazy" width="600" height="375">
+                {% else %}
+                  <div style="height: 100%; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; background: #FFFFFF;">
+                    <div class="ui-mockup-head">
+                      <span class="ui-mockup-title">{{ featured_project.name }}</span>
+                      <span class="ui-mockup-pill">{{ featured_project.get_category_display }}</span>
+                    </div>
+                    <div class="ui-mockup-rows">
+                      <div class="ui-mockup-row"><span>Sistema de gestión</span><strong>Operativo</strong></div>
+                      <div class="ui-mockup-row"><span>Sitio oficial</span><strong>protea.cl</strong></div>
+                      <div class="ui-mockup-row"><span>Arquitectura</span><strong>Django</strong></div>
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
             </div>
-            <div class="ui-mockup-rows">
-              <div class="ui-mockup-row">
-                <span>Módulo operativo principal</span>
-                <strong>Activo</strong>
-              </div>
-              <div class="ui-mockup-row">
-                <span>Gestión de registros y flujos</span>
-                <strong>Estructurado</strong>
-              </div>
-              <div class="ui-mockup-row">
-                <span>Acceso web seguro</span>
-                <strong>Django / PostgreSQL</strong>
-              </div>
+            <div class="laptop-base">
+              <div class="laptop-notch" aria-hidden="true"></div>
             </div>
           </div>
-        {% endif %}
+
+          {% if featured_project.mobile_image %}
+          <div class="device-phone" aria-hidden="true">
+            <div class="device-phone-screen">
+              <img src="{{ featured_project.mobile_image.url }}" alt="" loading="lazy" width="160" height="300">
+            </div>
+          </div>
+          {% endif %}
+        </div>
       </div>
 
-      <div class="featured-project-body">
-        <span class="project-badge">Proyecto destacado</span>
-        <h3 style="font-size: 1.75rem; font-weight: 700;">{{ featured_project.name }}</h3>
+      <div class="showcase-body">
+        <div class="showcase-meta">
+          <span class="project-badge">Proyecto destacado</span>
+          <span class="showcase-index">01</span>
+        </div>
+        <h3 style="font-size: 1.85rem; font-weight: 700;">{{ featured_project.name }}</h3>
         <p style="color: var(--ink-secondary);">{{ featured_project.description }}</p>
         <div class="service-mini-list">
           {% for tag in featured_project.tags %}
@@ -279,14 +358,19 @@
         <div class="hero-actions" style="margin-top: 8px;">
           {% if featured_project.external_url %}
           <a class="btn btn--primary" href="{{ featured_project.external_url }}" target="_blank" rel="noopener noreferrer">
-            Visitar sitio de Protea
+            Visitar sitio
             <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M7 17L17 7M7 7h10v10"/>
             </svg>
           </a>
           {% endif %}
+          {% if featured_project.case_study_url %}
+          <a class="btn btn--outline" href="{{ featured_project.case_study_url }}">
+            Ver caso de estudio
+          </a>
+          {% endif %}
           <a class="btn btn--outline" href="{{ featured_project.get_similar_whatsapp_url }}" target="_blank" rel="noopener noreferrer">
-            Cotizar solución similar
+            Cotizar proyecto similar
           </a>
         </div>
       </div>
@@ -295,12 +379,12 @@
 </section>
 {% endif %}
 
-<!-- 6. Beneficios de trabajar con Gushi-Ko -->
+<!-- 6. Beneficios -->
 <section class="section">
   <div class="container">
     <div class="section-header" data-reveal>
-      <span class="eyebrow">Por qué elegirnos</span>
-      <h2 class="section-title">Criterio técnico y comunicación directa</h2>
+      <span class="eyebrow">Criterio técnico</span>
+      <h2 class="section-title">Por qué trabajar con Gushi-Ko</h2>
     </div>
 
     <div class="benefits-grid" data-reveal>

@@ -29,6 +29,28 @@ class Project(models.Model):
         blank=True,
         null=True,
     )
+    cover_image_url = models.URLField(
+        'URL de imagen de portada (alternativa)',
+        blank=True,
+        help_text='Úsala si no subes un archivo de imagen directamente.',
+    )
+    mobile_image = models.ImageField(
+        'Captura móvil secundaria',
+        upload_to='portfolio/mobile/',
+        blank=True,
+        null=True,
+    )
+    is_long_screenshot = models.BooleanField(
+        'Captura de página completa (scroll al pasar cursor)',
+        default=False,
+        help_text='Actívalo solo si la imagen subida es una captura vertical larga de la página.',
+    )
+    accent_bg = models.CharField(
+        'Color de fondo complementario',
+        max_length=20,
+        blank=True,
+        default='#F5F6F4',
+    )
     mockup_type = models.CharField(
         'Tipo de vista previa',
         max_length=20,
@@ -37,6 +59,11 @@ class Project(models.Model):
     )
     tags = models.JSONField('Etiquetas técnicas', default=list, blank=True)
     external_url = models.URLField('URL externa del proyecto', blank=True)
+    case_study_url = models.URLField(
+        'URL caso de estudio',
+        blank=True,
+        help_text='Solo completar si existe un caso de estudio real publicado.',
+    )
     is_demo = models.BooleanField(
         'Es proyecto demostrativo / conceptual',
         default=False,
@@ -54,6 +81,14 @@ class Project(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+    def get_cover_src(self) -> str:
+        """Devuelve la URL de la portada real (archivo subido o URL configurada)."""
+        if self.cover_image:
+            return self.cover_image.url
+        if self.cover_image_url:
+            return self.cover_image_url
+        return ''
 
     def get_similar_whatsapp_url(self) -> str:
         message = (

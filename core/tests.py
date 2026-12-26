@@ -36,6 +36,17 @@ class GushiKoSiteTests(TestCase):
         self.assertContains(response, 'Protea Consultoría')
         self.assertContains(response, 'https://www.protea.cl/')
         self.assertContains(response, 'rel="noopener noreferrer"')
+        self.assertContains(response, 'device-laptop')
+
+    def test_home_redesign_elements_present(self):
+        response = self.client.get('/')
+        self.assertContains(response, 'gushiko-intro')
+        self.assertContains(response, 'gushiko_intro_seen')
+        self.assertContains(response, 'Diseñamos experiencias digitales que')
+        self.assertContains(response, 'Hablemos de tu proyecto')
+        self.assertContains(response, 'Descubrimiento y planificación')
+        self.assertContains(response, 'Publicación y soporte')
+        self.assertContains(response, 'device-laptop')
 
     def test_whatsapp_url_encoding_and_number(self):
         url = build_whatsapp_url('Hola, cotización con ñ y tildes!')

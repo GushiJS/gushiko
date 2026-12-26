@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 
 {% block title %}Portafolio | Gushi-Ko{% endblock %}
-{% block meta_description %}Proyectos y muestras conceptuales de Gushi-Ko en desarrollo web, sistemas de gestión como Protea Consultoría y diseño digital.{% endblock %}
+{% block meta_description %}Portafolio de Gushi-Ko presentado en dispositivos reales: Protea Consultoría, desarrollo web, sistemas a medida y muestras conceptuales.{% endblock %}
 
 {% block content %}
 <section class="page-hero">
@@ -11,85 +11,21 @@
       <span aria-hidden="true">/</span>
       <span>Portafolio</span>
     </nav>
-    <span class="eyebrow">Trabajo y muestras</span>
-    <h1 class="page-hero-title">Portafolio de proyectos y arquitectura digital</h1>
+    <span class="eyebrow">Portafolio de estudio</span>
+    <h1 class="page-hero-title">Proyectos presentados con precisión visual</h1>
     <p class="page-hero-lead">
-      Revisa nuestro proyecto destacado junto a Protea Consultoría y las muestras conceptuales de desarrollo web, sistemas y redes sociales.
+      Explora nuestro proyecto destacado junto a Protea Consultoría y muestras conceptuales de arquitectura web, sistemas internos y diseño digital administradas desde Django.
     </p>
   </div>
 </section>
 
-{% if featured_project %}
 <section class="section">
   <div class="container">
     <div class="section-header" data-reveal>
-      <span class="eyebrow">Caso destacado</span>
-      <h2 class="section-title">{{ featured_project.name }}</h2>
-    </div>
-
-    <article class="featured-project" data-reveal>
-      <div class="featured-project-media">
-        {% if featured_project.cover_image %}
-          <img src="{{ featured_project.cover_image.url }}" alt="{{ featured_project.name }}" loading="lazy" width="600" height="380" style="border-radius: var(--radius-md); object-fit: cover;">
-        {% else %}
-          <div class="ui-mockup" style="min-height: 260px;">
-            <div class="ui-mockup-head">
-              <span class="ui-mockup-title">{{ featured_project.name }}</span>
-              <span class="ui-mockup-pill">{{ featured_project.get_category_display }}</span>
-            </div>
-            <div class="ui-mockup-rows">
-              <div class="ui-mockup-row">
-                <span>Gestión operativa centralizada</span>
-                <strong>Sistema</strong>
-              </div>
-              <div class="ui-mockup-row">
-                <span>Panel de seguimiento y registros</span>
-                <strong>Base de datos</strong>
-              </div>
-              <div class="ui-mockup-row">
-                <span>Sitio oficial externo</span>
-                <strong>protea.cl</strong>
-              </div>
-            </div>
-          </div>
-        {% endif %}
-      </div>
-
-      <div class="featured-project-body">
-        <span class="project-badge">Proyecto publicado</span>
-        <h3 style="font-size: 1.75rem; font-weight: 700;">{{ featured_project.name }}</h3>
-        <p style="color: var(--ink-secondary);">{{ featured_project.description }}</p>
-        <div class="service-mini-list">
-          {% for tag in featured_project.tags %}
-          <span class="chip">{{ tag }}</span>
-          {% endfor %}
-        </div>
-        <div class="hero-actions" style="margin-top: 8px;">
-          {% if featured_project.external_url %}
-          <a class="btn btn--primary" href="{{ featured_project.external_url }}" target="_blank" rel="noopener noreferrer">
-            Visitar Protea Consultoría
-            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M7 17L17 7M7 7h10v10"/>
-            </svg>
-          </a>
-          {% endif %}
-          <a class="btn btn--outline" href="{{ featured_project.get_similar_whatsapp_url }}" target="_blank" rel="noopener noreferrer">
-            Solicitar proyecto similar
-          </a>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-{% endif %}
-
-<section class="section section--surface">
-  <div class="container">
-    <div class="section-header" data-reveal>
-      <span class="eyebrow">Galería por categoría</span>
-      <h2 class="section-title">Explorar proyectos y demostraciones</h2>
+      <span class="eyebrow">Filtrar por categoría</span>
+      <h2 class="section-title">Trabajos y demostraciones</h2>
       <p class="section-lead">
-        Los trabajos marcados como «Demostración» corresponden a muestras conceptuales diseñadas para ilustrar nuestras capacidades técnicas y visuales.
+        Los proyectos marcados como «Proyecto conceptual» son demostraciones visuales de nuestras capacidades. Si un proyecto cuenta con captura real en el administrador, se muestra dentro del computador respetando su proporción.
       </p>
     </div>
 
@@ -100,60 +36,97 @@
       {% endfor %}
     </div>
 
-    <div class="portfolio-grid">
+    <div class="portfolio-showcase-list">
       {% for project in projects %}
-      <article class="project-card" data-project-card data-category="{{ project.category }}" data-reveal>
-        <div class="project-card-preview">
-          {% if project.cover_image %}
-            <img src="{{ project.cover_image.url }}" alt="{{ project.name }}" loading="lazy" width="420" height="260">
-          {% else %}
-            <div class="ui-mockup">
-              <div class="ui-mockup-head">
-                <span class="ui-mockup-title">{{ project.name }}</span>
-                <span class="ui-mockup-pill">{{ project.get_category_display }}</span>
+      <article class="showcase-row {% if forloop.counter|divisibleby:2 %}showcase-row--reversed{% endif %}" data-project-card data-category="{{ project.category }}" data-reveal>
+        <div class="showcase-media" style="background-color: {{ project.accent_bg|default:'#F5F6F4' }};">
+          <div class="device-stage" style="width: 100%; max-width: 520px;">
+            <div class="device-laptop">
+              <div class="laptop-lid">
+                <div class="laptop-camera" aria-hidden="true"></div>
+                <div class="laptop-screen {% if project.is_long_screenshot %}is-long-capture{% endif %}">
+                  {% if project.get_cover_src %}
+                    <img src="{{ project.get_cover_src }}" alt="Portada de {{ project.name }}" loading="lazy" width="600" height="375">
+                  {% else %}
+                    <div style="height: 100%; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; background: #FFFFFF;">
+                      <div class="ui-mockup-head">
+                        <span class="ui-mockup-title">{{ project.name }}</span>
+                        <span class="ui-mockup-pill">{{ project.get_category_display }}</span>
+                      </div>
+                      <div class="ui-mockup-rows">
+                        {% if project.mockup_type == 'system' %}
+                          <div class="ui-mockup-row"><span>Panel de gestión operativa</span><strong>Módulo</strong></div>
+                          <div class="ui-mockup-row"><span>Registros y control de acceso</span><strong>PostgreSQL</strong></div>
+                          <div class="ui-mockup-row"><span>Estado de plataforma</span><strong>Activo</strong></div>
+                        {% elif project.mockup_type == 'social' %}
+                          <div class="ui-mockup-row"><span>Calendario editorial mensual</span><strong>Planificado</strong></div>
+                          <div class="ui-mockup-row"><span>Piezas Feed, Reels e Historias</span><strong>Marca</strong></div>
+                          <div class="ui-mockup-row"><span>Identidad gráfica consistente</span><strong>Visual</strong></div>
+                        {% else %}
+                          <div class="ui-mockup-row"><span>Arquitectura multipágina</span><strong>Django</strong></div>
+                          <div class="ui-mockup-row"><span>Diseño adaptable a dispositivos</span><strong>Responsive</strong></div>
+                          <div class="ui-mockup-row"><span>Contacto directo WhatsApp</span><strong>Integrado</strong></div>
+                        {% endif %}
+                      </div>
+                    </div>
+                  {% endif %}
+                </div>
               </div>
-              <div class="ui-mockup-rows">
-                {% if project.mockup_type == 'system' %}
-                  <div class="ui-mockup-row"><span>Panel de gestión</span><strong>Módulo</strong></div>
-                  <div class="ui-mockup-row"><span>Registros y estados</span><strong>ORM</strong></div>
-                {% elif project.mockup_type == 'social' %}
-                  <div class="ui-mockup-row"><span>Calendario editorial</span><strong>Mensual</strong></div>
-                  <div class="ui-mockup-row"><span>Feed, Reels e historias</span><strong>Marca</strong></div>
-                {% else %}
-                  <div class="ui-mockup-row"><span>Arquitectura multipágina</span><strong>Django</strong></div>
-                  <div class="ui-mockup-row"><span>Integración WhatsApp</span><strong>Activa</strong></div>
-                {% endif %}
+              <div class="laptop-base">
+                <div class="laptop-notch" aria-hidden="true"></div>
               </div>
             </div>
-          {% endif %}
+
+            {% if project.mobile_image %}
+            <div class="device-phone" aria-hidden="true">
+              <div class="device-phone-screen">
+                <img src="{{ project.mobile_image.url }}" alt="" loading="lazy" width="160" height="300">
+              </div>
+            </div>
+            {% endif %}
+          </div>
         </div>
 
-        <div class="project-card-body">
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <div class="showcase-body">
+          <div class="showcase-meta">
             {% if project.is_demo %}
-              <span class="project-badge project-badge--demo">Demostración conceptual</span>
+              <span class="project-badge project-badge--demo">Proyecto conceptual / Demo</span>
             {% else %}
               <span class="project-badge">Proyecto publicado</span>
             {% endif %}
+            <span class="showcase-index">0{{ forloop.counter }}</span>
           </div>
 
-          <h3 style="font-size: 1.25rem; font-weight: 700;">{{ project.name }}</h3>
-          <p style="font-size: 14.5px; color: var(--ink-secondary);">{{ project.short_description }}</p>
+          <span class="eyebrow" style="margin-bottom: 0;">{{ project.get_category_display }}</span>
+          <h3 style="font-size: 1.65rem; font-weight: 700;">{{ project.name }}</h3>
+          <p style="color: var(--ink-secondary);">{{ project.description }}</p>
 
+          {% if project.tags %}
           <div class="service-mini-list">
             {% for tag in project.tags %}
             <span class="chip">{{ tag }}</span>
             {% endfor %}
           </div>
+          {% endif %}
 
-          <div class="project-card-actions">
+          <div class="hero-actions" style="margin-top: 8px;">
             {% if project.external_url %}
-            <a class="btn btn--primary btn--sm" href="{{ project.external_url }}" target="_blank" rel="noopener noreferrer">
-              Ver sitio externo
+            <a class="btn btn--primary" href="{{ project.external_url }}" target="_blank" rel="noopener noreferrer">
+              {% if project.slug == 'protea-consultoria' %}Visitar sitio{% else %}Ver proyecto{% endif %}
+              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M7 7h10v10"/>
+              </svg>
             </a>
             {% endif %}
-            <a class="btn btn--outline btn--sm" href="{{ project.get_similar_whatsapp_url }}" target="_blank" rel="noopener noreferrer">
-              Cotizar similar
+
+            {% if project.case_study_url %}
+            <a class="btn btn--outline" href="{{ project.case_study_url }}">
+              Ver caso de estudio
+            </a>
+            {% endif %}
+
+            <a class="btn btn--outline" href="{{ project.get_similar_whatsapp_url }}" target="_blank" rel="noopener noreferrer">
+              Cotizar solución similar
             </a>
           </div>
         </div>
