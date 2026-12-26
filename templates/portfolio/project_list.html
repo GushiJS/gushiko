@@ -1,31 +1,87 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Portafolio | Gushi-Ko{% endblock %}
-{% block meta_description %}Portafolio de Gushi-Ko presentado en dispositivos reales: Protea Consultoría, desarrollo web, sistemas a medida y muestras conceptuales.{% endblock %}
+{% block meta_description %}Portafolio de Gushi-Ko: proyectos reales de desarrollo web y sistemas a medida presentados en dispositivos reales.{% endblock %}
 
 {% block content %}
-<section class="page-hero">
-  <div class="container">
-    <nav class="breadcrumb" aria-label="Ruta de navegación">
-      <a href="{% url 'core:home' %}">Inicio</a>
-      <span aria-hidden="true">/</span>
-      <span>Portafolio</span>
-    </nav>
-    <span class="eyebrow">Portafolio de estudio</span>
-    <h1 class="page-hero-title">Proyectos presentados con precisión visual</h1>
-    <p class="page-hero-lead">
-      Explora nuestro proyecto destacado junto a Protea Consultoría y muestras conceptuales de arquitectura web, sistemas internos y diseño digital administradas desde Django.
-    </p>
+<section class="portfolio-hero">
+  <div class="container portfolio-hero-grid">
+    <div data-reveal>
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="{% url 'core:home' %}" style="display: inline-flex; align-items: center; gap: 6px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Inicio
+        </a>
+        <span aria-hidden="true">/</span>
+        <span>Portafolio</span>
+      </nav>
+
+      <span class="eyebrow">Portafolio de estudio</span>
+      <h1 class="portfolio-hero-title">Nuestro <span class="highlight-pill">Portafolio</span></h1>
+      <p class="portfolio-hero-subtitle">Proyectos reales con impacto</p>
+      <p class="page-hero-lead">
+        Explora los proyectos que hemos desarrollado, desde sitios web corporativos hasta sistemas a medida, con soluciones funcionales, modernas y alineadas con las necesidades de cada cliente.
+      </p>
+
+      <div class="intro-mini-pillars">
+        <div class="intro-mini-pillar">
+          <span class="intro-mini-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </span>
+          <span>Diseño<br>profesional</span>
+        </div>
+        <div class="intro-mini-pillar">
+          <span class="intro-mini-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>
+          </span>
+          <span>Desarrollo<br>a medida</span>
+        </div>
+        <div class="intro-mini-pillar">
+          <span class="intro-mini-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg>
+          </span>
+          <span>Soluciones<br>con resultados</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-hero-stage" data-reveal aria-hidden="true">
+      <div class="portfolio-peek-cards">
+        <div class="portfolio-peek-card portfolio-peek-card--left">
+          <div class="portfolio-peek-bar"><span></span><span></span><span></span></div>
+          <img src="{% static 'img/protea-preview.webp' %}" alt="" width="320" height="200">
+        </div>
+        <div class="portfolio-peek-card portfolio-peek-card--right">
+          <div class="portfolio-peek-bar"><span></span><span></span><span></span></div>
+          <img src="{% static 'img/klgo-jonathan-preview.webp' %}" alt="" width="320" height="200">
+        </div>
+      </div>
+
+      <div class="portfolio-hero-laptop">
+        <div class="laptop-lid">
+          <div class="laptop-camera"></div>
+          <div class="portfolio-gk-screen">
+            <img class="portfolio-gk-logo" src="{% static 'img/gushi-ko-logo.png' %}" alt="" width="68" height="46">
+            <div class="portfolio-gk-name">Gushi-Ko</div>
+            <div class="portfolio-gk-tag">Portafolio</div>
+          </div>
+        </div>
+        <div class="laptop-base">
+          <div class="laptop-notch"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-header" data-reveal>
-      <span class="eyebrow">Filtrar por categoría</span>
-      <h2 class="section-title">Trabajos y demostraciones</h2>
+    <div class="section-header" data-reveal style="margin-bottom: 24px;">
+      <span class="eyebrow">Proyectos publicados</span>
+      <h2 class="section-title">Proyectos publicados</h2>
       <p class="section-lead">
-        Los proyectos marcados como «Proyecto conceptual» son demostraciones visuales de nuestras capacidades. Si un proyecto cuenta con captura real en el administrador, se muestra dentro del computador respetando su proporción.
+        Cada proyecto se presenta dentro de un computador respetando la proporción de su portada real y con acceso directo al sitio publicado.
       </p>
     </div>
 

@@ -16,6 +16,8 @@ def site_settings(request):
     return {
         'WHATSAPP_NUMBER': getattr(settings, 'WHATSAPP_NUMBER', '56972446332'),
         'WHATSAPP_DISPLAY': '+56 9 7244 6332',
+        'CONTACT_EMAIL': 'gushikosolutions@gmail.com',
+        'INSTAGRAM_URL': 'https://www.instagram.com/gushi_ko.cl/',
         'WHATSAPP_GENERAL_URL': service_urls['general'],
         'WHATSAPP_URLS': service_urls,
         'SITE_URL': getattr(settings, 'SITE_URL', 'https://www.gushi-ko.cl'),

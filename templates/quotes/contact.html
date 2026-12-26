@@ -1,89 +1,135 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Contacto y Cotizaciones | Gushi-Ko{% endblock %}
 {% block meta_description %}Solicita una cotización para tu página web, sistema a medida, mantenimiento web o gestión de redes sociales con Gushi-Ko.{% endblock %}
 
 {% block content %}
-<section class="page-hero">
+<!-- A. Encabezado oscuro consistente con Portafolio, Servicios y Nosotros -->
+<section class="portfolio-hero">
   <div class="container">
-    <nav class="breadcrumb" aria-label="Ruta de navegación">
-      <a href="{% url 'core:home' %}">Inicio</a>
-      <span aria-hidden="true">/</span>
-      <span>Contacto y Cotizaciones</span>
-    </nav>
-    <span class="eyebrow">Cotiza tu proyecto</span>
-    <h1 class="page-hero-title">Cuéntanos qué necesitas construir o mejorar</h1>
-    <p class="page-hero-lead">
-      Completa el formulario para registrar tu solicitud, revisar un resumen claro y abrir WhatsApp con el mensaje preparado para enviárnoslo cuando estés listo.
-    </p>
+    <div class="portfolio-hero-grid">
+      <div data-reveal>
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="{% url 'core:home' %}" style="display: inline-flex; align-items: center; gap: 6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Inicio
+          </a>
+          <span aria-hidden="true">/</span>
+          <span>Contacto</span>
+        </nav>
+
+        <span class="eyebrow">Hablemos de tu proyecto</span>
+        <h1 class="portfolio-hero-title about-hero-title">
+          Transformemos tu idea en una <span class="highlight-pill">solución digital</span>
+        </h1>
+        <p class="page-hero-lead">
+          Cuéntanos qué necesitas desarrollar, mejorar o automatizar. Analizaremos tu idea para encontrar una solución adaptada a los objetivos de tu negocio.
+        </p>
+
+        <div class="intro-mini-pillars">
+          <div class="intro-mini-pillar">
+            <span class="intro-mini-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <span>Atención<br>personalizada</span>
+          </div>
+          <div class="intro-mini-pillar">
+            <span class="intro-mini-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg>
+            </span>
+            <span>Propuesta<br>a medida</span>
+          </div>
+          <div class="intro-mini-pillar">
+            <span class="intro-mini-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <span>Canal directo<br>WhatsApp</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="services-hero-stage" data-reveal aria-hidden="true">
+        <div class="portfolio-hero-laptop" style="max-width: 420px;">
+          <div class="laptop-lid">
+            <div class="laptop-camera"></div>
+            <div class="portfolio-gk-screen">
+              <img class="portfolio-gk-logo" src="{% static 'img/gushi-ko-logo.png' %}" alt="" width="68" height="46">
+              <div class="portfolio-gk-name">Gushi-Ko</div>
+              <div class="portfolio-gk-tag">Contacto Directo</div>
+            </div>
+          </div>
+          <div class="laptop-base">
+            <div class="laptop-notch"></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="container contact-layout">
-    <div>
-      {% if quote_summary %}
-      <div class="quote-summary-card" role="status" aria-live="polite" style="margin-bottom: 28px;">
-        <span class="eyebrow">Resumen preparado</span>
-        <h2 style="font-size: 1.55rem; font-weight: 700;">Tu solicitud quedó registrada para revisión</h2>
-        <p style="margin-top: 8px; color: var(--ink-secondary); font-size: 14.5px;">
-          Guardamos los datos de tu requerimiento. Para iniciar la conversación de inmediato, haz clic en el botón de abajo: se abrirá WhatsApp con el mensaje listo para que lo revises y presiones enviar.
-        </p>
+<!-- B. Formulario guiado (65%) + Panel lateral oscuro (35%) -->
+<section class="section" style="background-color: #FFFFFF;">
+  <div class="container">
+    <div class="contact-editorial-layout">
+      <!-- Columna izquierda (65%): Resumen + Formulario en 3 grupos -->
+      <div data-reveal>
+        {% if quote_summary %}
+        <div class="quote-summary-card" role="status" aria-live="polite" style="margin-bottom: 36px;">
+          <span class="eyebrow">Resumen preparado</span>
+          <h2 style="font-size: 1.55rem; font-weight: 700;">Tu solicitud quedó registrada para revisión</h2>
+          <p style="margin-top: 8px; color: var(--ink-secondary); font-size: 14.5px;">
+            Guardamos los datos de tu requerimiento. Para iniciar la conversación de inmediato, haz clic en el botón de abajo: se abrirá WhatsApp con el mensaje listo para que lo revises y presiones enviar.
+          </p>
 
-        <dl class="quote-summary-list">
-          <div class="quote-summary-item">
-            <dt>Nombre</dt>
-            <dd>{{ quote_summary.name }}</dd>
-          </div>
-          {% if quote_summary.company %}
-          <div class="quote-summary-item">
-            <dt>Empresa</dt>
-            <dd>{{ quote_summary.company }}</dd>
-          </div>
-          {% endif %}
-          <div class="quote-summary-item">
-            <dt>Servicio de interés</dt>
-            <dd>{{ quote_summary.get_service_interest_display }}</dd>
-          </div>
-          <div class="quote-summary-item">
-            <dt>Tipo de proyecto</dt>
-            <dd>{{ quote_summary.project_type }}</dd>
-          </div>
-          {% if quote_summary.estimated_budget %}
-          <div class="quote-summary-item">
-            <dt>Presupuesto estimado</dt>
-            <dd>{{ quote_summary.estimated_budget }}</dd>
-          </div>
-          {% endif %}
-          {% if quote_summary.estimated_timeline %}
-          <div class="quote-summary-item">
-            <dt>Plazo estimado</dt>
-            <dd>{{ quote_summary.estimated_timeline }}</dd>
-          </div>
-          {% endif %}
-        </dl>
+          <dl class="quote-summary-list">
+            <div class="quote-summary-item">
+              <dt>Nombre</dt>
+              <dd>{{ quote_summary.name }}</dd>
+            </div>
+            {% if quote_summary.company %}
+            <div class="quote-summary-item">
+              <dt>Empresa</dt>
+              <dd>{{ quote_summary.company }}</dd>
+            </div>
+            {% endif %}
+            <div class="quote-summary-item">
+              <dt>Servicio de interés</dt>
+              <dd>{{ quote_summary.get_service_interest_display }}</dd>
+            </div>
+            <div class="quote-summary-item">
+              <dt>Tipo de proyecto</dt>
+              <dd>{{ quote_summary.project_type }}</dd>
+            </div>
+            {% if quote_summary.estimated_budget %}
+            <div class="quote-summary-item">
+              <dt>Presupuesto estimado</dt>
+              <dd>{{ quote_summary.estimated_budget }}</dd>
+            </div>
+            {% endif %}
+            {% if quote_summary.estimated_timeline %}
+            <div class="quote-summary-item">
+              <dt>Plazo estimado</dt>
+              <dd>{{ quote_summary.estimated_timeline }}</dd>
+            </div>
+            {% endif %}
+          </dl>
 
-        <div class="whatsapp-preview-box" aria-label="Vista previa del mensaje para WhatsApp">{{ quote_summary.whatsapp_message }}</div>
+          <div class="whatsapp-preview-box" aria-label="Vista previa del mensaje para WhatsApp">{{ quote_summary.whatsapp_message }}</div>
 
-        <div class="hero-actions" style="margin-top: 20px;">
-          <a class="btn btn--primary" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">
-            Abrir WhatsApp y enviar mensaje
-            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M5 12h14M13 5l7 7-7 7"/>
-            </svg>
-          </a>
+          <div class="hero-actions" style="margin-top: 20px;">
+            <a class="btn btn--primary" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">
+              Abrir WhatsApp y enviar mensaje
+              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+          <p style="margin-top: 10px; font-size: 12.5px; color: var(--ink-secondary);">
+            Nota: Abrir WhatsApp no envía el mensaje automáticamente; podrás revisarlo y confirmar el envío desde tu dispositivo.
+          </p>
         </div>
-        <p style="margin-top: 10px; font-size: 12.5px; color: var(--ink-secondary);">
-          Nota: Abrir WhatsApp no envía el mensaje automáticamente; podrás revisarlo y confirmar el envío desde tu dispositivo.
-        </p>
-      </div>
-      {% endif %}
-
-      <div class="form-card">
-        <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 6px;">Formulario de cotización</h2>
-        <p style="color: var(--ink-secondary); font-size: 14.5px; margin-bottom: 24px;">
-          Al completar este formulario preparamos tu solicitud y el enlace directo a WhatsApp.
-        </p>
+        {% endif %}
 
         {% if rate_limit_error %}
         <div class="alert alert--error" role="alert">
@@ -97,7 +143,7 @@
         </div>
         {% endif %}
 
-        <form method="post" action="{% url 'quotes:contact' %}" class="form-grid" data-quote-form novalidate>
+        <form method="post" action="{% url 'quotes:contact' %}" class="contact-guided-form" data-quote-form novalidate>
           {% csrf_token %}
 
           <div class="honeypot-field" aria-hidden="true">
@@ -105,132 +151,190 @@
             {{ form.website }}
           </div>
 
-          <div class="form-grid form-grid--2">
-            <div class="field">
-              <label for="{{ form.name.id_for_label }}">Nombre *</label>
-              {{ form.name }}
-              {% if form.name.errors %}<span class="field-error">{{ form.name.errors.0 }}</span>{% endif %}
+          <!-- Grupo 01: Sobre ti -->
+          <div class="form-step-group">
+            <div class="form-step-head">
+              <span class="form-step-num">01</span>
+              <h2 class="form-step-title">Sobre ti</h2>
             </div>
 
-            <div class="field">
-              <label for="{{ form.company.id_for_label }}">Empresa <span class="field-optional">(opcional)</span></label>
-              {{ form.company }}
-              {% if form.company.errors %}<span class="field-error">{{ form.company.errors.0 }}</span>{% endif %}
-            </div>
-          </div>
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label for="{{ form.name.id_for_label }}">Nombre completo *</label>
+                {{ form.name }}
+                {% if form.name.errors %}<span class="field-error">{{ form.name.errors.0 }}</span>{% endif %}
+              </div>
 
-          <div class="form-grid form-grid--2">
-            <div class="field">
-              <label for="{{ form.email.id_for_label }}">Correo electrónico <span class="field-optional">(opcional si usas WhatsApp)</span></label>
-              {{ form.email }}
-              {% if form.email.errors %}<span class="field-error">{{ form.email.errors.0 }}</span>{% endif %}
-            </div>
-
-            <div class="field">
-              <label for="{{ form.phone.id_for_label }}">Número de contacto <span class="field-optional">(opcional)</span></label>
-              {{ form.phone }}
-              {% if form.phone.errors %}<span class="field-error">{{ form.phone.errors.0 }}</span>{% endif %}
-            </div>
-          </div>
-
-          <div class="form-grid form-grid--2">
-            <div class="field">
-              <label for="{{ form.service_interest.id_for_label }}">Servicio de interés *</label>
-              {{ form.service_interest }}
-              {% if form.service_interest.errors %}<span class="field-error">{{ form.service_interest.errors.0 }}</span>{% endif %}
+              <div class="field">
+                <label for="{{ form.company.id_for_label }}">Empresa o proyecto <span class="field-optional">(opcional)</span></label>
+                {{ form.company }}
+                {% if form.company.errors %}<span class="field-error">{{ form.company.errors.0 }}</span>{% endif %}
+              </div>
             </div>
 
-            <div class="field">
-              <label for="{{ form.project_type.id_for_label }}">Tipo de proyecto *</label>
-              {{ form.project_type }}
-              {% if form.project_type.errors %}<span class="field-error">{{ form.project_type.errors.0 }}</span>{% endif %}
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label for="{{ form.email.id_for_label }}">Correo electrónico <span class="field-optional">(opcional si usas WhatsApp)</span></label>
+                {{ form.email }}
+                {% if form.email.errors %}<span class="field-error">{{ form.email.errors.0 }}</span>{% endif %}
+              </div>
+
+              <div class="field">
+                <label for="{{ form.phone.id_for_label }}">Teléfono o WhatsApp <span class="field-optional">(opcional)</span></label>
+                {{ form.phone }}
+                {% if form.phone.errors %}<span class="field-error">{{ form.phone.errors.0 }}</span>{% endif %}
+              </div>
             </div>
           </div>
 
-          <div class="form-grid form-grid--2">
-            <div class="field">
-              <label for="{{ form.estimated_budget.id_for_label }}">Presupuesto estimado <span class="field-optional">(opcional)</span></label>
-              {{ form.estimated_budget }}
+          <!-- Grupo 02: Tu proyecto -->
+          <div class="form-step-group">
+            <div class="form-step-head">
+              <span class="form-step-num">02</span>
+              <h2 class="form-step-title">Tu proyecto</h2>
+            </div>
+
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label for="{{ form.service_interest.id_for_label }}">Servicio de interés *</label>
+                {{ form.service_interest }}
+                {% if form.service_interest.errors %}<span class="field-error">{{ form.service_interest.errors.0 }}</span>{% endif %}
+              </div>
+
+              <div class="field">
+                <label for="{{ form.project_type.id_for_label }}">Tipo de proyecto *</label>
+                {{ form.project_type }}
+                {% if form.project_type.errors %}<span class="field-error">{{ form.project_type.errors.0 }}</span>{% endif %}
+              </div>
+            </div>
+
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label for="{{ form.estimated_budget.id_for_label }}">Presupuesto estimado <span class="field-optional">(opcional)</span></label>
+                {{ form.estimated_budget }}
+              </div>
+
+              <div class="field">
+                <label for="{{ form.estimated_timeline.id_for_label }}">Plazo estimado <span class="field-optional">(opcional)</span></label>
+                {{ form.estimated_timeline }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Grupo 03: Cuéntanos tu idea -->
+          <div class="form-step-group" style="border-bottom: 0; padding-bottom: 0;">
+            <div class="form-step-head">
+              <span class="form-step-num">03</span>
+              <h2 class="form-step-title">Cuéntanos tu idea</h2>
             </div>
 
             <div class="field">
-              <label for="{{ form.estimated_timeline.id_for_label }}">Plazo estimado <span class="field-optional">(opcional)</span></label>
-              {{ form.estimated_timeline }}
+              <label for="{{ form.description.id_for_label }}">Descripción de la necesidad *</label>
+              {{ form.description }}
+              {% if form.description.errors %}<span class="field-error">{{ form.description.errors.0 }}</span>{% endif %}
             </div>
-          </div>
 
-          <div class="field">
-            <label for="{{ form.description.id_for_label }}">Descripción de la necesidad *</label>
-            {{ form.description }}
-            {% if form.description.errors %}<span class="field-error">{{ form.description.errors.0 }}</span>{% endif %}
-          </div>
+            <div>
+              <label class="checkbox-field" for="{{ form.data_consent.id_for_label }}">
+                {{ form.data_consent }}
+                <span style="font-size: 13.5px; color: var(--ink-soft);">
+                  Autorizo a Gushi-Ko a almacenar esta solicitud para evaluar mi requerimiento conforme a la <a href="{% url 'core:privacy' %}" style="text-decoration: underline; font-weight: 600;">Política de Privacidad</a>. *
+                </span>
+              </label>
+              {% if form.data_consent.errors %}<span class="field-error" style="display: block; margin-top: 6px;">{{ form.data_consent.errors.0 }}</span>{% endif %}
+            </div>
 
-          <div>
-            <label class="checkbox-field" for="{{ form.data_consent.id_for_label }}">
-              {{ form.data_consent }}
-              <span style="font-size: 13.5px; color: var(--ink-soft);">
-                Autorizo a Gushi-Ko a almacenar esta solicitud para evaluar mi requerimiento conforme a la <a href="{% url 'core:privacy' %}" style="text-decoration: underline; font-weight: 600;">Política de Privacidad</a>. *
-              </span>
-            </label>
-            {% if form.data_consent.errors %}<span class="field-error" style="display: block; margin-top: 6px;">{{ form.data_consent.errors.0 }}</span>{% endif %}
-          </div>
-
-          <div>
-            <button class="btn btn--primary" type="submit" style="width: 100%;">
-              Preparar solicitud y generar mensaje
-            </button>
+            <div>
+              <button class="btn btn--primary" type="submit" style="width: 100%; min-height: 52px; font-size: 15.5px;">
+                Preparar mi solicitud
+                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
           </div>
         </form>
       </div>
-    </div>
 
-    <aside style="display: grid; gap: 20px;">
-      <div class="service-panel service-panel--dark">
+      <!-- Columna derecha (35%): Bloque oscuro integrado -->
+      <aside class="contact-dark-panel" data-reveal>
         <div>
-          <span class="eyebrow">Canal directo</span>
-          <h2 style="font-size: 1.4rem; margin-bottom: 10px;">Conversa directamente por WhatsApp</h2>
-          <p class="service-panel-desc">
-            Si prefieres iniciar la conversación de inmediato sin llenar el formulario, escríbenos directo a nuestro número oficial.
+          <span class="eyebrow" style="color: #A3E635;">Canal directo</span>
+          <h2 class="contact-dark-title">¿Prefieres hablar directamente?</h2>
+          <p class="contact-dark-desc">
+            Podemos conversar sobre tu idea y orientarte sobre el servicio que mejor se adapte a tus necesidades.
           </p>
         </div>
-        <div>
-          <p style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--lime); margin-bottom: 14px;">
-            {{ WHATSAPP_DISPLAY }}
-          </p>
-          <a class="btn btn--primary" href="{{ WHATSAPP_GENERAL_URL }}" target="_blank" rel="noopener noreferrer" style="width: 100%;">
-            Abrir WhatsApp ahora
-          </a>
-        </div>
-      </div>
 
-      <div class="service-panel">
-        <div>
-          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">Accesos rápidos por servicio</h3>
-          <ul class="footer-links" style="gap: 12px;">
+        <div class="contact-dark-channels">
+          <div class="contact-channel-item">
+            <span class="contact-channel-label">WhatsApp oficial</span>
+            <a class="contact-channel-value" href="{{ WHATSAPP_GENERAL_URL }}" target="_blank" rel="noopener noreferrer">{{ WHATSAPP_DISPLAY }}</a>
+          </div>
+          <div class="contact-channel-item">
+            <span class="contact-channel-label">Correo electrónico</span>
+            <a class="contact-channel-value" href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>
+          </div>
+        </div>
+
+        <a class="btn btn--primary" href="{{ WHATSAPP_GENERAL_URL }}" target="_blank" rel="noopener noreferrer" style="width: 100%;">
+          Conversar por WhatsApp
+          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 17L17 7M7 7h10v10"/>
+          </svg>
+        </a>
+
+        <div class="contact-quick-services">
+          <div class="contact-quick-heading">Acceso rápido a servicios</div>
+          <ul class="contact-quick-list">
             <li>
-              <a href="{{ WHATSAPP_URLS.desarrollo_web }}" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 500; text-decoration: underline;">
-                Cotizar desarrollo web &rarr;
+              <a href="{% url 'services:detail' slug='desarrollo-web' %}">
+                <span>Desarrollo web</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
             </li>
             <li>
-              <a href="{{ WHATSAPP_URLS.sistemas_a_medida }}" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 500; text-decoration: underline;">
-                Cotizar sistema a medida &rarr;
+              <a href="{% url 'services:detail' slug='sistemas-a-medida' %}">
+                <span>Sistemas a medida</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
             </li>
             <li>
-              <a href="{{ WHATSAPP_URLS.mantencion_web }}" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 500; text-decoration: underline;">
-                Consultar mantenimiento web &rarr;
+              <a href="{% url 'services:detail' slug='mantencion-web' %}">
+                <span>Mantenimiento web</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
             </li>
             <li>
-              <a href="{{ WHATSAPP_URLS.redes_sociales }}" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 500; text-decoration: underline;">
-                Cotizar redes sociales &rarr;
+              <a href="{% url 'services:detail' slug='redes-sociales' %}">
+                <span>Gestión de redes sociales</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
             </li>
           </ul>
         </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- E. Franja final de confianza minimalista -->
+<section class="contact-trust-strip">
+  <div class="container">
+    <div class="contact-trust-grid" data-reveal>
+      <div class="contact-trust-item">
+        <span class="contact-trust-dot" aria-hidden="true"></span>
+        <span>Soluciones adaptadas a cada negocio</span>
       </div>
-    </aside>
+      <div class="contact-trust-item">
+        <span class="contact-trust-dot" aria-hidden="true"></span>
+        <span>Comunicación directa y transparente</span>
+      </div>
+      <div class="contact-trust-item">
+        <span class="contact-trust-dot" aria-hidden="true"></span>
+        <span>Desarrollo y soporte según el servicio contratado</span>
+      </div>
+    </div>
   </div>
 </section>
 {% endblock %}

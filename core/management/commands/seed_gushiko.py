@@ -1,3 +1,6 @@
+from pathlib import Path
+from shutil import copyfile
+from django.conf import settings
 from django.core.management.base import BaseCommand
 from services.models import Service
 from portfolio.models import Project
@@ -201,6 +204,25 @@ class Command(BaseCommand):
         for item in services_data:
             Service.objects.update_or_create(slug=item['slug'], defaults=item)
 
+        protea_static = Path(settings.BASE_DIR) / 'static' / 'img' / 'protea-preview.webp'
+        protea_media_rel = 'portfolio/protea-preview.webp'
+        protea_media = Path(settings.MEDIA_ROOT) / protea_media_rel
+        if protea_static.exists() and not protea_media.exists():
+            protea_media.parent.mkdir(parents=True, exist_ok=True)
+            copyfile(protea_static, protea_media)
+
+        klgo_static = Path(settings.BASE_DIR) / 'static' / 'img' / 'klgo-jonathan-preview.webp'
+        klgo_media_rel = 'portfolio/klgo-jonathan-preview.webp'
+        klgo_media = Path(settings.MEDIA_ROOT) / klgo_media_rel
+        if klgo_static.exists() and not klgo_media.exists():
+            klgo_media.parent.mkdir(parents=True, exist_ok=True)
+            copyfile(klgo_static, klgo_media)
+
+        # Eliminar demos anteriores si existen
+        Project.objects.filter(
+            slug__in=['demo-corporativo-arquitectura', 'demo-identidad-redes']
+        ).delete()
+
         projects_data = [
             {
                 'slug': 'protea-consultoria',
@@ -216,6 +238,7 @@ class Command(BaseCommand):
                     'Diseñado con foco en orden operativo, claridad de interfaz y soporte a la gestión '
                     'profesional de la consultora.'
                 ),
+                'cover_image': protea_media_rel if protea_media.exists() else '',
                 'mockup_type': 'system',
                 'tags': ['Sistema de gestión', 'Python / Django', 'Panel administrativo'],
                 'external_url': 'https://www.protea.cl/',
@@ -225,45 +248,26 @@ class Command(BaseCommand):
                 'is_published': True,
             },
             {
-                'slug': 'demo-corporativo-arquitectura',
-                'name': 'Sitio Corporativo Modular',
+                'slug': 'klgo-jonathan-pena',
+                'name': 'Klgo. Jonathan Peña Suazo',
                 'category': 'desarrollo-web',
-                'client_name': 'Proyecto conceptual / Demostración',
+                'client_name': 'Klgo. Jonathan Peña Suazo',
                 'short_description': (
-                    'Demostración de arquitectura web multipágina para estudios profesionales '
-                    'con catálogo de servicios e integración de cotizaciones.'
+                    'Landing page informativa con reseñas, enlaces directos de contacto '
+                    'y mapas de ubicación.'
                 ),
                 'description': (
-                    'Muestra conceptual de un sitio corporativo desarrollado en Django con foco en '
-                    'velocidad de carga, jerarquía tipográfica editorial y flujos directos hacia WhatsApp.'
+                    'Landing page informativa desarrollada para Klgo. Jonathan Peña Suazo, '
+                    'kinesiólogo deportivo. Integra presentación de especialidades, reseñas, '
+                    'enlaces directos a redes y contacto, junto a mapas de ubicación.'
                 ),
+                'cover_image': klgo_media_rel if klgo_media.exists() else '',
                 'mockup_type': 'web',
-                'tags': ['Demostración', 'Django', 'Diseño adaptable'],
-                'external_url': '',
-                'is_demo': True,
+                'tags': ['Landing Page', 'Reseñas y mapas', 'Enlaces directos'],
+                'external_url': 'https://klgojonathanredes.netlify.app/?utm_source=ig&utm_medium=social&utm_content=link_in_bio',
+                'is_demo': False,
                 'is_featured': False,
                 'display_order': 2,
-                'is_published': True,
-            },
-            {
-                'slug': 'demo-identidad-redes',
-                'name': 'Sistema Visual para Redes Sociales',
-                'category': 'redes-sociales',
-                'client_name': 'Proyecto conceptual / Demostración',
-                'short_description': (
-                    'Demostración de grilla editorial, carruseles informativos e historias '
-                    'diseñadas bajo una identidad de marca consistente.'
-                ),
-                'description': (
-                    'Muestra conceptual de planificación mensual y sistema gráfico para Instagram, '
-                    'incluyendo plantillas modulares, historias y estructura de calendario editorial.'
-                ),
-                'mockup_type': 'social',
-                'tags': ['Demostración', 'Calendario editorial', 'Diseño de marca'],
-                'external_url': '',
-                'is_demo': True,
-                'is_featured': False,
-                'display_order': 3,
                 'is_published': True,
             },
         ]

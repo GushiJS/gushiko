@@ -4,14 +4,60 @@
 (function () {
   'use strict';
 
-  // 0. Pantalla de bienvenida única por sesión
+  // 0. Pantalla de bienvenida única por sesión + aviso de cookies
   const introEl = document.getElementById('gushiko-intro');
+  const privacyNotice = document.getElementById('gk-privacy-notice');
+
+  const getCookie = (name) => {
+    const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return match ? decodeURIComponent(match[1]) : null;
+  };
+
+  const setConsentCookie = (value) => {
+    const secureFlag = window.location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie =
+      'gushiko_cookie_consent=' +
+      encodeURIComponent(value) +
+      '; max-age=15552000; path=/; SameSite=Lax' +
+      secureFlag;
+    try {
+      localStorage.setItem('gushiko_cookie_consent', value);
+    } catch (e) {}
+  };
+
+  const showPrivacyNoticeIfNeeded = () => {
+    if (!privacyNotice) return;
+    let stored = getCookie('gushiko_cookie_consent');
+    if (!stored) {
+      try {
+        stored = localStorage.getItem('gushiko_cookie_consent');
+      } catch (e) {}
+    }
+    if (!stored) {
+      privacyNotice.removeAttribute('hidden');
+      privacyNotice.classList.add('is-visible');
+    }
+  };
+
+  if (privacyNotice) {
+    const acceptBtn = privacyNotice.querySelector('[data-gk-accept]');
+    const rejectBtn = privacyNotice.querySelector('[data-gk-reject]');
+    const dismissNotice = (choice) => {
+      setConsentCookie(choice);
+      privacyNotice.classList.remove('is-visible');
+      privacyNotice.setAttribute('hidden', 'hidden');
+    };
+    if (acceptBtn) acceptBtn.addEventListener('click', () => dismissNotice('accepted'));
+    if (rejectBtn) rejectBtn.addEventListener('click', () => dismissNotice('rejected'));
+  }
+
   if (introEl && document.documentElement.classList.contains('has-intro')) {
     const finishIntro = () => {
       introEl.classList.add('is-leaving');
       window.setTimeout(() => {
         document.documentElement.classList.remove('has-intro');
         introEl.setAttribute('hidden', 'hidden');
+        showPrivacyNoticeIfNeeded();
       }, 340);
     };
     window.setTimeout(finishIntro, 1080);
@@ -19,7 +65,10 @@
     window.setTimeout(() => {
       document.documentElement.classList.remove('has-intro');
       introEl.setAttribute('hidden', 'hidden');
+      showPrivacyNoticeIfNeeded();
     }, 2200);
+  } else {
+    showPrivacyNoticeIfNeeded();
   }
 
   // 0.1 Encabezado al desplazarse e indicador de progreso de scroll
